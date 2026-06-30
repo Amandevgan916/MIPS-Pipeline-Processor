@@ -1,0 +1,1235 @@
+$date
+	Tue Jun 30 11:15:09 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_Processor $end
+$var reg 1 ! clk $end
+$var reg 1 " reset $end
+$scope module uut $end
+$var wire 3 # alu_control [2:0] $end
+$var wire 1 ! clk $end
+$var wire 1 " reset $end
+$var wire 1 $ take_branch $end
+$var wire 32 % wb_write_data [31:0] $end
+$var wire 1 & stall $end
+$var wire 5 ' rt_id [4:0] $end
+$var wire 5 ( rs [4:0] $end
+$var wire 32 ) reg_read_data2 [31:0] $end
+$var wire 32 * reg_read_data1 [31:0] $end
+$var wire 5 + rd_id [4:0] $end
+$var wire 32 , pc_plus4 [31:0] $end
+$var wire 32 - pc_next [31:0] $end
+$var wire 32 . pc_current [31:0] $end
+$var wire 6 / opcode [5:0] $end
+$var wire 5 0 mem_wb_write_reg [4:0] $end
+$var wire 1 1 mem_wb_reg_write $end
+$var wire 32 2 mem_wb_read_data [31:0] $end
+$var wire 1 3 mem_wb_mem_to_reg $end
+$var wire 32 4 mem_wb_alu_result [31:0] $end
+$var wire 32 5 mem_read_data [31:0] $end
+$var wire 32 6 instruction_if [31:0] $end
+$var wire 32 7 imm32 [31:0] $end
+$var wire 16 8 imm16 [15:0] $end
+$var wire 32 9 if_id_pc [31:0] $end
+$var wire 32 : if_id_instruction [31:0] $end
+$var wire 5 ; id_ex_rt [4:0] $end
+$var wire 5 < id_ex_rs [4:0] $end
+$var wire 1 = id_ex_reg_write $end
+$var wire 1 > id_ex_reg_dst $end
+$var wire 32 ? id_ex_read_data2 [31:0] $end
+$var wire 32 @ id_ex_read_data1 [31:0] $end
+$var wire 5 A id_ex_rd [4:0] $end
+$var wire 32 B id_ex_pc [31:0] $end
+$var wire 1 C id_ex_mem_write $end
+$var wire 1 D id_ex_mem_to_reg $end
+$var wire 1 E id_ex_mem_read $end
+$var wire 32 F id_ex_imm32 [31:0] $end
+$var wire 6 G id_ex_funct [5:0] $end
+$var wire 1 H id_ex_flush $end
+$var wire 1 I id_ex_branch $end
+$var wire 1 J id_ex_alu_src $end
+$var wire 2 K id_ex_alu_op [1:0] $end
+$var wire 6 L funct [5:0] $end
+$var wire 5 M ex_write_reg [4:0] $end
+$var wire 5 N ex_mem_write_reg [4:0] $end
+$var wire 32 O ex_mem_write_data [31:0] $end
+$var wire 1 P ex_mem_reg_write $end
+$var wire 1 Q ex_mem_mem_write $end
+$var wire 1 R ex_mem_mem_to_reg $end
+$var wire 1 S ex_mem_mem_read $end
+$var wire 32 T ex_mem_branch_target [31:0] $end
+$var wire 1 U ex_mem_branch $end
+$var wire 1 V ex_mem_alu_zero $end
+$var wire 32 W ex_mem_alu_result [31:0] $end
+$var wire 1 X cu_reg_write $end
+$var wire 1 Y cu_reg_dst $end
+$var wire 1 Z cu_mem_write $end
+$var wire 1 [ cu_mem_to_reg $end
+$var wire 1 \ cu_mem_read $end
+$var wire 1 ] cu_branch $end
+$var wire 1 ^ cu_alu_src $end
+$var wire 2 _ cu_alu_op [1:0] $end
+$var wire 1 ` ctrl_reg_write $end
+$var wire 1 a ctrl_reg_dst $end
+$var wire 1 b ctrl_mem_write $end
+$var wire 1 c ctrl_mem_to_reg $end
+$var wire 1 d ctrl_mem_read $end
+$var wire 1 e ctrl_branch $end
+$var wire 1 f ctrl_alu_src $end
+$var wire 2 g ctrl_alu_op [1:0] $end
+$var wire 32 h branch_target [31:0] $end
+$var wire 1 i alu_zero $end
+$var wire 32 j alu_result [31:0] $end
+$var wire 32 k alu_operand_b [31:0] $end
+$var reg 3 l alu_ctrl_reg [2:0] $end
+$scope module alu $end
+$var wire 3 m alu_control [2:0] $end
+$var wire 32 n b [31:0] $end
+$var wire 1 i zero $end
+$var wire 32 o a [31:0] $end
+$var reg 32 p result [31:0] $end
+$upscope $end
+$scope module cu $end
+$var wire 6 q opcode [5:0] $end
+$var parameter 6 r ADDI $end
+$var parameter 6 s BEQ $end
+$var parameter 6 t LW $end
+$var parameter 6 u R_TYPE $end
+$var parameter 6 v SW $end
+$var reg 2 w alu_op [1:0] $end
+$var reg 1 ^ alu_src $end
+$var reg 1 ] branch $end
+$var reg 1 \ mem_read $end
+$var reg 1 [ mem_to_reg $end
+$var reg 1 Z mem_write $end
+$var reg 1 Y reg_dst $end
+$var reg 1 X reg_write $end
+$upscope $end
+$scope module dmem $end
+$var wire 1 ! clk $end
+$var wire 32 x write_data [31:0] $end
+$var wire 32 y read_data [31:0] $end
+$var wire 1 Q mem_write $end
+$var wire 1 S mem_read $end
+$var wire 32 z address [31:0] $end
+$var integer 32 { i [31:0] $end
+$upscope $end
+$scope module ex_mem_reg $end
+$var wire 32 | alu_result_in [31:0] $end
+$var wire 1 i alu_zero_in $end
+$var wire 32 } branch_target_in [31:0] $end
+$var wire 1 ! clk $end
+$var wire 1 " reset $end
+$var wire 5 ~ write_reg_in [4:0] $end
+$var wire 32 !" write_data_in [31:0] $end
+$var wire 1 = reg_write_in $end
+$var wire 1 C mem_write_in $end
+$var wire 1 D mem_to_reg_in $end
+$var wire 1 E mem_read_in $end
+$var wire 1 I branch_in $end
+$var reg 32 "" alu_result_out [31:0] $end
+$var reg 1 V alu_zero_out $end
+$var reg 1 U branch_out $end
+$var reg 32 #" branch_target_out [31:0] $end
+$var reg 1 S mem_read_out $end
+$var reg 1 R mem_to_reg_out $end
+$var reg 1 Q mem_write_out $end
+$var reg 1 P reg_write_out $end
+$var reg 32 $" write_data_out [31:0] $end
+$var reg 5 %" write_reg_out [4:0] $end
+$upscope $end
+$scope module hdu $end
+$var wire 1 &" hazard_ex $end
+$var wire 1 H id_ex_flush $end
+$var wire 5 '" if_id_rs [4:0] $end
+$var wire 5 (" if_id_rt [4:0] $end
+$var wire 1 & stall $end
+$var wire 5 )" id_ex_rt [4:0] $end
+$var wire 1 = id_ex_reg_write $end
+$var wire 5 *" id_ex_rd [4:0] $end
+$var wire 1 E id_ex_mem_read $end
+$upscope $end
+$scope module id_ex_reg $end
+$var wire 2 +" alu_op_in [1:0] $end
+$var wire 1 f alu_src_in $end
+$var wire 1 e branch_in $end
+$var wire 1 ! clk $end
+$var wire 1 H flush $end
+$var wire 6 ," funct_in [5:0] $end
+$var wire 1 d mem_read_in $end
+$var wire 1 c mem_to_reg_in $end
+$var wire 1 b mem_write_in $end
+$var wire 5 -" rd_in [4:0] $end
+$var wire 1 a reg_dst_in $end
+$var wire 1 ` reg_write_in $end
+$var wire 1 " reset $end
+$var wire 5 ." rs_in [4:0] $end
+$var wire 5 /" rt_in [4:0] $end
+$var wire 32 0" read_data2_in [31:0] $end
+$var wire 32 1" read_data1_in [31:0] $end
+$var wire 32 2" pc_in [31:0] $end
+$var wire 32 3" imm32_in [31:0] $end
+$var reg 2 4" alu_op_out [1:0] $end
+$var reg 1 J alu_src_out $end
+$var reg 1 I branch_out $end
+$var reg 6 5" funct_out [5:0] $end
+$var reg 32 6" imm32_out [31:0] $end
+$var reg 1 E mem_read_out $end
+$var reg 1 D mem_to_reg_out $end
+$var reg 1 C mem_write_out $end
+$var reg 32 7" pc_out [31:0] $end
+$var reg 5 8" rd_out [4:0] $end
+$var reg 32 9" read_data1_out [31:0] $end
+$var reg 32 :" read_data2_out [31:0] $end
+$var reg 1 > reg_dst_out $end
+$var reg 1 = reg_write_out $end
+$var reg 5 ;" rs_out [4:0] $end
+$var reg 5 <" rt_out [4:0] $end
+$upscope $end
+$scope module if_id_reg $end
+$var wire 1 ! clk $end
+$var wire 1 $ flush $end
+$var wire 32 =" pc_in [31:0] $end
+$var wire 1 " reset $end
+$var wire 1 & stall $end
+$var wire 32 >" instruction_in [31:0] $end
+$var reg 32 ?" instruction_out [31:0] $end
+$var reg 32 @" pc_out [31:0] $end
+$upscope $end
+$scope module imem $end
+$var wire 32 A" instruction [31:0] $end
+$var wire 32 B" pc [31:0] $end
+$upscope $end
+$scope module mem_wb_reg $end
+$var wire 32 C" alu_result_in [31:0] $end
+$var wire 1 ! clk $end
+$var wire 1 R mem_to_reg_in $end
+$var wire 32 D" read_data_in [31:0] $end
+$var wire 1 P reg_write_in $end
+$var wire 1 " reset $end
+$var wire 5 E" write_reg_in [4:0] $end
+$var reg 32 F" alu_result_out [31:0] $end
+$var reg 1 3 mem_to_reg_out $end
+$var reg 32 G" read_data_out [31:0] $end
+$var reg 1 1 reg_write_out $end
+$var reg 5 H" write_reg_out [4:0] $end
+$upscope $end
+$scope module pc_reg $end
+$var wire 1 ! clk $end
+$var wire 32 I" pc_next [31:0] $end
+$var wire 1 " reset $end
+$var wire 1 & stall $end
+$var reg 32 J" pc [31:0] $end
+$upscope $end
+$scope module regfile $end
+$var wire 1 ! clk $end
+$var wire 5 K" read_reg1 [4:0] $end
+$var wire 5 L" read_reg2 [4:0] $end
+$var wire 1 1 reg_write $end
+$var wire 32 M" write_data [31:0] $end
+$var wire 5 N" write_reg [4:0] $end
+$var wire 32 O" read_data2 [31:0] $end
+$var wire 32 P" read_data1 [31:0] $end
+$var integer 32 Q" i [31:0] $end
+$upscope $end
+$scope module sext $end
+$var wire 16 R" imm16 [15:0] $end
+$var wire 32 S" imm32 [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b101011 v
+b0 u
+b100011 t
+b100 s
+b1000 r
+$end
+#0
+$dumpvars
+bx S"
+bx R"
+b100000 Q"
+bx P"
+bx O"
+bx N"
+bx M"
+bx L"
+bx K"
+bx J"
+bx I"
+bx H"
+bx G"
+bx F"
+bx E"
+bx D"
+bx C"
+bx B"
+bx A"
+bx @"
+bx ?"
+bx >"
+bx ="
+bx <"
+bx ;"
+bx :"
+bx 9"
+bx 8"
+bx 7"
+bx 6"
+bx 5"
+bx 4"
+bx 3"
+bx 2"
+bx 1"
+bx 0"
+bx /"
+bx ."
+bx -"
+bx ,"
+bx +"
+bx *"
+bx )"
+bx ("
+bx '"
+x&"
+bx %"
+bx $"
+bx #"
+bx ""
+bx !"
+bx ~
+bx }
+bx |
+b1000000 {
+bx z
+bx y
+bx x
+bx w
+bx q
+bx p
+bx o
+bx n
+bx m
+bx l
+bx k
+bx j
+xi
+bx h
+bx g
+xf
+xe
+xd
+xc
+xb
+xa
+x`
+bx _
+x^
+x]
+x\
+x[
+xZ
+xY
+xX
+bx W
+xV
+xU
+bx T
+xS
+xR
+xQ
+xP
+bx O
+bx N
+bx M
+bx L
+bx K
+xJ
+xI
+xH
+bx G
+bx F
+xE
+xD
+xC
+bx B
+bx A
+bx @
+bx ?
+x>
+x=
+bx <
+bx ;
+bx :
+bx 9
+bx 8
+bx 7
+bx 6
+bx 5
+bx 4
+x3
+bx 2
+x1
+bx 0
+bx /
+bx .
+bx -
+bx ,
+bx +
+bx *
+bx )
+bx (
+bx '
+x&
+bx %
+x$
+bx #
+1"
+0!
+$end
+#5000
+b10 g
+b10 +"
+0e
+0b
+0d
+1`
+0c
+0f
+1a
+b0 )
+b0 0"
+b0 O"
+b0 *
+b0 1"
+b0 P"
+b10 _
+b10 w
+0]
+0Z
+0\
+1X
+0[
+0^
+1Y
+b0 L
+b0 ,"
+b0 7
+b0 3"
+b0 S"
+b0 8
+b0 R"
+b0 +
+b0 -"
+b0 '
+b0 ("
+b0 /"
+b0 L"
+b0 (
+b0 '"
+b0 ."
+b0 K"
+b0 /
+b0 q
+b0 h
+b0 }
+1i
+b0 j
+b0 p
+b0 |
+b10 #
+b10 m
+b10 l
+0&
+0H
+0&"
+b0 k
+b0 n
+b0 M
+b0 ~
+b100 -
+b100 I"
+0$
+b0 5
+b0 y
+b0 D"
+b0 %
+b0 M"
+b100 ,
+b100 ="
+b0 .
+b0 B"
+b0 J"
+b0 :
+b0 ?"
+b0 9
+b0 2"
+b0 @"
+b0 G
+b0 5"
+b0 A
+b0 *"
+b0 8"
+b0 ;
+b0 )"
+b0 <"
+b0 <
+b0 ;"
+b0 F
+b0 6"
+b0 ?
+b0 !"
+b0 :"
+b0 @
+b0 o
+b0 9"
+b0 B
+b0 7"
+b0 K
+b0 4"
+0I
+0C
+0E
+0=
+0D
+0J
+0>
+b0 T
+b0 #"
+b0 N
+b0 %"
+b0 E"
+b0 O
+b0 x
+b0 $"
+b0 W
+b0 z
+b0 ""
+b0 C"
+0V
+0U
+0Q
+0S
+0P
+0R
+b0 0
+b0 H"
+b0 N"
+b0 4
+b0 F"
+b0 2
+b0 G"
+01
+03
+1!
+#10000
+0!
+#15000
+1!
+#20000
+0"
+0!
+#25000
+x&
+xH
+x&"
+b0 g
+b0 +"
+0`
+0a
+bx )
+bx 0"
+bx O"
+bx *
+bx 1"
+bx P"
+b0 _
+b0 w
+0X
+0Y
+b1000 -
+b1000 I"
+bx L
+bx ,"
+bx 7
+bx 3"
+bx S"
+bx 8
+bx R"
+bx +
+bx -"
+bx '
+bx ("
+bx /"
+bx L"
+bx (
+bx '"
+bx ."
+bx K"
+bx /
+bx q
+b1000 ,
+b1000 ="
+b100 .
+b100 B"
+b100 J"
+bx :
+bx ?"
+b100 9
+b100 2"
+b100 @"
+b10 K
+b10 4"
+1=
+1>
+1V
+1!
+#30000
+0!
+#35000
+bx k
+bx n
+xi
+bx j
+bx p
+bx |
+0&
+0H
+0&"
+bx M
+bx ~
+1P
+bx G
+bx 5"
+bx A
+bx *"
+bx 8"
+bx ;
+bx )"
+bx <"
+bx <
+bx ;"
+bx F
+bx 6"
+bx ?
+bx !"
+bx :"
+bx @
+bx o
+bx 9"
+bx h
+bx }
+b100 B
+b100 7"
+b0 K
+b0 4"
+0=
+0>
+1!
+#40000
+0!
+#45000
+b1100 -
+b1100 I"
+b1100 ,
+b1100 ="
+b1000 .
+b1000 B"
+b1000 J"
+b1000 9
+b1000 2"
+b1000 @"
+bx T
+bx #"
+bx N
+bx %"
+bx E"
+bx O
+bx x
+bx $"
+bx W
+bx z
+bx ""
+bx C"
+xV
+0P
+11
+1!
+#50000
+0!
+#55000
+bx %
+bx M"
+b10000 -
+b10000 I"
+bx 0
+bx H"
+bx N"
+bx 4
+bx F"
+01
+b1000 B
+b1000 7"
+b1100 9
+b1100 2"
+b1100 @"
+b10000 ,
+b10000 ="
+b1100 .
+b1100 B"
+b1100 J"
+1!
+#60000
+0!
+#65000
+b10100 -
+b10100 I"
+b10100 ,
+b10100 ="
+b10000 .
+b10000 B"
+b10000 J"
+b10000 9
+b10000 2"
+b10000 @"
+b1100 B
+b1100 7"
+1!
+#70000
+0!
+#75000
+b11000 -
+b11000 I"
+b10000 B
+b10000 7"
+b10100 9
+b10100 2"
+b10100 @"
+b11000 ,
+b11000 ="
+b10100 .
+b10100 B"
+b10100 J"
+1!
+#80000
+0!
+#85000
+b11100 -
+b11100 I"
+b11100 ,
+b11100 ="
+b11000 .
+b11000 B"
+b11000 J"
+b11000 9
+b11000 2"
+b11000 @"
+b10100 B
+b10100 7"
+1!
+#90000
+0!
+#95000
+b100000 -
+b100000 I"
+b11000 B
+b11000 7"
+b11100 9
+b11100 2"
+b11100 @"
+b100000 ,
+b100000 ="
+b11100 .
+b11100 B"
+b11100 J"
+1!
+#100000
+0!
+#105000
+b100100 -
+b100100 I"
+b100100 ,
+b100100 ="
+b100000 .
+b100000 B"
+b100000 J"
+b100000 9
+b100000 2"
+b100000 @"
+b11100 B
+b11100 7"
+1!
+#110000
+0!
+#115000
+b101000 -
+b101000 I"
+b100000 B
+b100000 7"
+b100100 9
+b100100 2"
+b100100 @"
+b101000 ,
+b101000 ="
+b100100 .
+b100100 B"
+b100100 J"
+1!
+#120000
+0!
+#125000
+b101100 -
+b101100 I"
+b101100 ,
+b101100 ="
+b101000 .
+b101000 B"
+b101000 J"
+b101000 9
+b101000 2"
+b101000 @"
+b100100 B
+b100100 7"
+1!
+#130000
+0!
+#135000
+b110000 -
+b110000 I"
+b101000 B
+b101000 7"
+b101100 9
+b101100 2"
+b101100 @"
+b110000 ,
+b110000 ="
+b101100 .
+b101100 B"
+b101100 J"
+1!
+#140000
+0!
+#145000
+b110100 -
+b110100 I"
+b110100 ,
+b110100 ="
+b110000 .
+b110000 B"
+b110000 J"
+b110000 9
+b110000 2"
+b110000 @"
+b101100 B
+b101100 7"
+1!
+#150000
+0!
+#155000
+b111000 -
+b111000 I"
+b110000 B
+b110000 7"
+b110100 9
+b110100 2"
+b110100 @"
+b111000 ,
+b111000 ="
+b110100 .
+b110100 B"
+b110100 J"
+1!
+#160000
+0!
+#165000
+b111100 -
+b111100 I"
+b111100 ,
+b111100 ="
+b111000 .
+b111000 B"
+b111000 J"
+b111000 9
+b111000 2"
+b111000 @"
+b110100 B
+b110100 7"
+1!
+#170000
+0!
+#175000
+b1000000 -
+b1000000 I"
+b111000 B
+b111000 7"
+b111100 9
+b111100 2"
+b111100 @"
+b1000000 ,
+b1000000 ="
+b111100 .
+b111100 B"
+b111100 J"
+1!
+#180000
+0!
+#185000
+b1000100 -
+b1000100 I"
+b1000100 ,
+b1000100 ="
+b1000000 .
+b1000000 B"
+b1000000 J"
+b1000000 9
+b1000000 2"
+b1000000 @"
+b111100 B
+b111100 7"
+1!
+#190000
+0!
+#195000
+b1001000 -
+b1001000 I"
+b1000000 B
+b1000000 7"
+b1000100 9
+b1000100 2"
+b1000100 @"
+b1001000 ,
+b1001000 ="
+b1000100 .
+b1000100 B"
+b1000100 J"
+1!
+#200000
+0!
+#205000
+b1001100 -
+b1001100 I"
+b1001100 ,
+b1001100 ="
+b1001000 .
+b1001000 B"
+b1001000 J"
+b1001000 9
+b1001000 2"
+b1001000 @"
+b1000100 B
+b1000100 7"
+1!
+#210000
+0!
+#215000
+b1010000 -
+b1010000 I"
+b1001000 B
+b1001000 7"
+b1001100 9
+b1001100 2"
+b1001100 @"
+b1010000 ,
+b1010000 ="
+b1001100 .
+b1001100 B"
+b1001100 J"
+1!
+#220000
+0!
+#225000
+b1010100 -
+b1010100 I"
+b1010100 ,
+b1010100 ="
+b1010000 .
+b1010000 B"
+b1010000 J"
+b1010000 9
+b1010000 2"
+b1010000 @"
+b1001100 B
+b1001100 7"
+1!
+#230000
+0!
+#235000
+b1011000 -
+b1011000 I"
+b1010000 B
+b1010000 7"
+b1010100 9
+b1010100 2"
+b1010100 @"
+b1011000 ,
+b1011000 ="
+b1010100 .
+b1010100 B"
+b1010100 J"
+1!
+#240000
+0!
+#245000
+b1011100 -
+b1011100 I"
+b1011100 ,
+b1011100 ="
+b1011000 .
+b1011000 B"
+b1011000 J"
+b1011000 9
+b1011000 2"
+b1011000 @"
+b1010100 B
+b1010100 7"
+1!
+#250000
+0!
+#255000
+b1100000 -
+b1100000 I"
+b1011000 B
+b1011000 7"
+b1011100 9
+b1011100 2"
+b1011100 @"
+b1100000 ,
+b1100000 ="
+b1011100 .
+b1011100 B"
+b1011100 J"
+1!
+#260000
+0!
+#265000
+b1100100 -
+b1100100 I"
+b1100100 ,
+b1100100 ="
+b1100000 .
+b1100000 B"
+b1100000 J"
+b1100000 9
+b1100000 2"
+b1100000 @"
+b1011100 B
+b1011100 7"
+1!
+#270000
+0!
+#275000
+b1101000 -
+b1101000 I"
+b1100000 B
+b1100000 7"
+b1100100 9
+b1100100 2"
+b1100100 @"
+b1101000 ,
+b1101000 ="
+b1100100 .
+b1100100 B"
+b1100100 J"
+1!
+#280000
+0!
+#285000
+b1101100 -
+b1101100 I"
+b1101100 ,
+b1101100 ="
+b1101000 .
+b1101000 B"
+b1101000 J"
+b1101000 9
+b1101000 2"
+b1101000 @"
+b1100100 B
+b1100100 7"
+1!
+#290000
+0!
+#295000
+b1110000 -
+b1110000 I"
+b1101000 B
+b1101000 7"
+b1101100 9
+b1101100 2"
+b1101100 @"
+b1110000 ,
+b1110000 ="
+b1101100 .
+b1101100 B"
+b1101100 J"
+1!
+#300000
+0!
+#305000
+b1110100 -
+b1110100 I"
+b1110100 ,
+b1110100 ="
+b1110000 .
+b1110000 B"
+b1110000 J"
+b1110000 9
+b1110000 2"
+b1110000 @"
+b1101100 B
+b1101100 7"
+1!
+#310000
+0!
+#315000
+b1111000 -
+b1111000 I"
+b1110000 B
+b1110000 7"
+b1110100 9
+b1110100 2"
+b1110100 @"
+b1111000 ,
+b1111000 ="
+b1110100 .
+b1110100 B"
+b1110100 J"
+1!
+#320000
+0!
+#325000
+b1111100 -
+b1111100 I"
+b1111100 ,
+b1111100 ="
+b1111000 .
+b1111000 B"
+b1111000 J"
+b1111000 9
+b1111000 2"
+b1111000 @"
+b1110100 B
+b1110100 7"
+1!
+#330000
+0!
+#335000
+b10000000 -
+b10000000 I"
+b1111000 B
+b1111000 7"
+b1111100 9
+b1111100 2"
+b1111100 @"
+b10000000 ,
+b10000000 ="
+b1111100 .
+b1111100 B"
+b1111100 J"
+1!
+#340000
+0!
+#345000
+b10000100 -
+b10000100 I"
+b10000100 ,
+b10000100 ="
+b10000000 .
+b10000000 B"
+b10000000 J"
+b10000000 9
+b10000000 2"
+b10000000 @"
+b1111100 B
+b1111100 7"
+1!
+#350000
+0!
+#355000
+b10001000 -
+b10001000 I"
+b10000000 B
+b10000000 7"
+b10000100 9
+b10000100 2"
+b10000100 @"
+b10001000 ,
+b10001000 ="
+b10000100 .
+b10000100 B"
+b10000100 J"
+1!
+#360000
+0!
+#365000
+b10001100 -
+b10001100 I"
+b10001100 ,
+b10001100 ="
+b10001000 .
+b10001000 B"
+b10001000 J"
+b10001000 9
+b10001000 2"
+b10001000 @"
+b10000100 B
+b10000100 7"
+1!
+#370000
+0!
+#375000
+b10010000 -
+b10010000 I"
+b10001000 B
+b10001000 7"
+b10001100 9
+b10001100 2"
+b10001100 @"
+b10010000 ,
+b10010000 ="
+b10001100 .
+b10001100 B"
+b10001100 J"
+1!
+#380000
+0!
+#385000
+b10010100 -
+b10010100 I"
+b10010100 ,
+b10010100 ="
+b10010000 .
+b10010000 B"
+b10010000 J"
+b10010000 9
+b10010000 2"
+b10010000 @"
+b10001100 B
+b10001100 7"
+1!
+#390000
+0!
+#395000
+b10011000 -
+b10011000 I"
+b10010000 B
+b10010000 7"
+b10010100 9
+b10010100 2"
+b10010100 @"
+b10011000 ,
+b10011000 ="
+b10010100 .
+b10010100 B"
+b10010100 J"
+1!
+#400000
+0!
